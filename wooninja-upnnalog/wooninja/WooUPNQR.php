@@ -1,8 +1,7 @@
 <?php
 /*
-	Licence processing code
+	UPN QR code generation
 	Copyright 2020 WooNinja (info@wooninja.si)
-
 */
 
 namespace WooNinja;

@@ -3,7 +3,7 @@
 Plugin Name: WooNinja - UPN Nalog
 Plugin URI: https://wooninja.si
 Description: Olajšate delo vašim kupcem in jim omogočite še hitrejše plačilo s samodejno pripravljenim UPN obrazcem. Na plačilnem nalogu so zapisani vsi potrebni podatki za uspešno plačilo.
-Version: 4.0.0
+Version: 4.0.1
 Author: Humanfrog d.o.o.
 License: GPLv2 or later
 Text Domain: wooninja-upnnalog
@@ -18,7 +18,7 @@ require_once( dirname(__FILE__) . '/tfpdf/tfpdf.php' );
 require_once( dirname(__FILE__) . '/wooninja/upay_sendEmail.php' );
 
 
-define( 'UPN_VERSION', '4.0.0' );
+define( 'UPN_VERSION', '4.0.1' );
 define( 'UPN_PLUGIN', __FILE__ );
 define( 'UPN_PLUGIN_BASENAME', plugin_basename( UPN_PLUGIN ) );
 define( 'UPN_PLUGIN_NAME', trim( dirname( UPN_PLUGIN_BASENAME ), '/' ) );

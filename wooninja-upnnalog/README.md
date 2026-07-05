@@ -1,38 +1,58 @@
 # WooNinja - UPN Nalog
 
-**Verzija:** 4.0.0
+**Verzija:** 4.0.1  
 **Avtor:** [Humanfrog d.o.o.](https://wooninja.si)
 
 ## Opis
 
-Samodejno generiranje UPN placilnih nalogov za WooCommerce narocila. Vticnik podpira QR kodo in PDF generiranje za enostavno placevanje.
+Samodejno generiranje UPN placilnih nalogov za WooCommerce narocila. Vticnik podpira QR kodo in PDF generiranje za enostavno placevanje, poleg klasicnega UPN obrazca pa omogoca tudi integracijo z uPay.
 
 ## Zahteve
 
 - WordPress 5.6+
 - WooCommerce 5.0+
 - PHP 7.4+
+- [Composer](https://getcomposer.org/) (pri pripravi arhiva iz repozitorija)
 
 Testirano do WordPress 7.0 in WooCommerce 10.7.
 
 ## Namestitev
 
-1. Nalaganje vticnika izvedite preko WordPress administracije: **Vticniki > Dodaj novega > Nalozi vticnik**.
-2. Aktivirajte vticnik v meniju **Vticniki**.
-3. Po aktivaciji nastavite bancne racune in ostale podatke.
+### Iz repozitorija (priporoceno)
+
+Odvisnosti niso v git repozitoriju (`vendor/` je v `.gitignore`), zato jih je treba namestiti pred pakiranjem:
+
+```bash
+cd wooninja-upnnalog
+composer install --no-dev --optimize-autoloader
+cd ..
+zip -r wooninja-upnnalog.zip wooninja-upnnalog
+```
+
+Arhiv nato nalozite preko **Vticniki > Dodaj novega > Nalozi vticnik** ali neposredno preko FTP/SFTP v `wp-content/plugins/`.
+
+**Opomba:** arhiv z `vendor/` je velik (~20 MB). Ce nalaganje preko WP administracije ne uspe, povecajte streznisko omejitev (`upload_max_filesize`, `post_max_size`, `client_max_body_size`) ali arhiv nalogite preko FTP/SFTP.
+
+### Po aktivaciji
+
+1. Odprite **WP Admin > UPN**.
+2. Izberite nacin delovanja: klasicni UPN ali uPay.
+3. Vnesite podatke podjetja in TRR (ali uPay API podatke).
+4. Po zelji dodajte dodatne bancne racune in jih povezite z posameznimi produkti.
 
 ## Nastavitve
 
-Nastavitve vticnika so dostopne v WordPress administraciji:
+Nastavitve so dostopne v **WP Admin > UPN**:
 
-- **WP Admin > UPN Nalog** -- glavni meni vticnika
-- Nastavitve bancnih racunov (custom post type za upravljanje vecih TRR)
-- Izbira TRR na posameznem produktu
-- Upravljanje licence
+- **UPN podatki** — ime podjetja, naslov, BIC, TRR
+- **uPay podatki** — testni ali produkcijski Client ID, secret in SellPoint ID
+- **Bancni racuni** — custom post type za upravljanje vec TRR-jev
+- **Izbira TRR na produktu** — uporaba specificnega racuna, ko je v kosarici en izdelek
+- **Splošne nastavitve** — brisanje PDF/QR ob zakljucenem ali preklicanem narocilu, prikaz UPN v emailu, avtomatsko spreminjanje statusa (uPay)
 
 ## Licenca
 
-Ta vticnik je licenciran pod licenco GPLv2 ali novejso.
+Ta vticnik je licenciran pod licenco GPLv2 ali novejso.  
 Podrobnosti: [https://www.gnu.org/licenses/gpl-2.0.html](https://www.gnu.org/licenses/gpl-2.0.html)
 
 ## Zavrnitev odgovornosti
@@ -41,9 +61,14 @@ Ta vticnik je na voljo "tak kot je", brez kakrsnihkoli garancij, izrecnih ali im
 
 ## Spremembe
 
+### 4.0.1
+- Odstranjena legacy licencna koda, ki je povzrocala crash v WP adminu
+- Posodobljen README (namestitev, nastavitve)
+
 ### 4.0.0
 - Odprtokodna izdaja (open source)
-- Varnostne izboljšave in čiščenje kode
+- Odstranjeno komercialno licenciranje (EDD) in povezana legacy koda
+- Varnostne izboljsave in ciscenje kode
 - Posodobljeno na WordPress coding standards
 
 ### 1.4
